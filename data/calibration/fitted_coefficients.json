@@ -1,0 +1,60 @@
+{
+  "service_time": {
+    "a0": 0.00344595,
+    "a1": 0.00031922,
+    "fit_source": "fitted_linear",
+    "assumed_a0": 0.01,
+    "assumed_a1": 0.0003,
+    "slope_error_percentage": 6.405,
+    "service_mean_by_budget": {
+      "10": 0.00681242,
+      "50": 0.01909293,
+      "100": 0.03550693
+    },
+    "service_e_s2_by_budget": {
+      "10": 4.681e-05,
+      "50": 0.00036575,
+      "100": 0.00126257
+    }
+  },
+  "fidelity": {
+    "model": "aopc_saturating",
+    "f_max": 0.15702,
+    "beta": 0.077427,
+    "beta_fitted": 0.077427,
+    "beta_fit_p0_init": 0.03,
+    "source": "fitted_from_aopc",
+    "aopc_by_budget": [
+      {
+        "budget": 10,
+        "mean_aopc": 0.086868,
+        "std_aopc": 0.054334,
+        "n": 17070
+      },
+      {
+        "budget": 50,
+        "mean_aopc": 0.143459,
+        "std_aopc": 0.089998,
+        "n": 17070
+      },
+      {
+        "budget": 100,
+        "mean_aopc": 0.165823,
+        "std_aopc": 0.099028,
+        "n": 17070
+      }
+    ]
+  },
+  "risk": {
+    "fitted_a": 0.458284,
+    "fitted_b": 0.595585,
+    "assumed_a": 2.0,
+    "assumed_b": 5.0,
+    "fit_source": "fitted_mle",
+    "ks_stat": 0.178015,
+    "ks_p_value": 0.0
+  },
+  "baseline": {
+    "mean_s": 0.00012698
+  }
+}

@@ -1,0 +1,71 @@
+project:
+  task: "wdbc_tabular"
+  budgets: [10, 50, 100]
+  baseline_budget: 0
+  n_reps: 30
+  beta_fit_p0_init: 0.03
+  seed: 42
+  n_clinical: 569
+  shap_background_size: 500
+  checkpoint_every: 100
+  aopc_steps: [1, 5, 10, 15]
+  assumed_service_a0: 0.01
+  assumed_service_a1: 0.0003
+  model_cv_folds: 5
+  data_collection_warmup_evaluations: 2000
+  input_modeling_warmup_trim_fraction: 0.10
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  calibration_dir: "data/calibration"
+  figures_dir: "data/figures"
+  timing_metrics: "data/processed/timing_metrics.csv"
+  manifest: "data/processed/sample_manifest.csv"
+  risk_scores: "data/processed/risk_score_empirical.csv"
+  baseline_raw: "data/raw/baseline_raw.csv"
+  baseline_checkpoint: "data/raw/baseline_raw_checkpoint.csv"
+  shap_raw: "data/raw/shap_raw.csv"
+  shap_checkpoint: "data/raw/shap_raw_checkpoint.csv"
+  service_stats: "data/processed/service_time_stats.csv"
+  fitted_coeffs: "data/calibration/fitted_coefficients.json"
+  simulation_config: "data/calibration/simulation_config_calibrated.json"
+  policy_results: "data/processed/policy_results.csv"
+  policy_tradeoff_plot: "data/figures/policy_tradeoff_plots.png"
+  model_path: "data/processed/model.pkl"
+  model_metrics: "data/processed/model_metrics.csv"
+
+simulation:
+  simulation_horizon_seconds: 1000
+  simulation_warmup_seconds: 100
+  seed_sim: 123
+  load_factors_rho: [0.3, 0.6, 0.9]
+  discipline: "nonpreemptive_priority"
+  risk_bins: [0.5]
+  routing_priority_cutoffs: [0.4, 0.5, 0.6]  # must match pol4_threshold.thresholds
+
+  fidelity_sla_mode: "relative_to_max_budget_mean"
+  fidelity_sla_ratio: 0.8
+  fidelity_sla_quantile: 0.25
+  fidelity_sla_absolute: 0.6
+  reference_policy_name: "pol2_fixed_50"
+  production_seeds: 50
+
+policies:
+  - name: "pol1_fixed_10"
+    type: "fixed"
+    budget: 10
+
+  - name: "pol2_fixed_50"
+    type: "fixed"
+    budget: 50
+
+  - name: "pol3_fixed_100"
+    type: "fixed"
+    budget: 100
+
+  - name: "pol4_threshold"
+    type: "composite_priority"
+    thresholds: [0.4, 0.5, 0.6]
+    budgets: [10, 100, 100, 50]
+

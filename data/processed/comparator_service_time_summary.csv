@@ -1,0 +1,6 @@
+group,scenario,budget,mean_service_time_s,interpretation
+baseline,prediction-only floor,0,0.0001269751611013474,Lower-bound timing reference only (no explanation).
+pol2_fixed_50,reference fixed policy,50,0.01909293122437024,Reference policy used for common-lambda calibration (fixed b=50).
+measured_budget,measured SHAP budget b=10,10,0.0068124239601640305,Per-budget service-time component sampled by policy simulation.
+measured_budget,measured SHAP budget b=50,50,0.01909293122437024,Per-budget service-time component sampled by policy simulation.
+measured_budget,measured SHAP budget b=100,100,0.03550692847100175,Per-budget service-time component sampled by policy simulation.

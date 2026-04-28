@@ -1,0 +1,10 @@
+# WDBC-only RAEBA environment
+numpy>=1.26,<3
+pandas>=2.2,<3.1
+matplotlib>=3.8,<3.12
+scipy>=1.11,<2
+seaborn>=0.13,<0.14
+scikit-learn>=1.4,<2
+shap>=0.45,<1
+pyyaml>=6,<7
+simpy>=4.1,<5

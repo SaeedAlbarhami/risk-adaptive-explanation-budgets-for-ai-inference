@@ -1,0 +1,33 @@
+# macOS / Google Drive
+.DS_Store
+Icon?
+Icon
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Office lock files
+~$*
+
+# Local backups
+*.bak
+*.bak_*

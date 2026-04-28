@@ -1,0 +1,2 @@
+model_name,oof_auc,oof_brier,oof_log_loss
+LogisticRegression,0.9923894085936261,0.04395724636170227,0.17863153271873353

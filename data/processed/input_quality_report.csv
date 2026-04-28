@@ -1,0 +1,6 @@
+dataset,expected_rows,observed_rows,row_count_ok,required_columns_present,missing_columns,null_cells,duplicate_rows,bounds_ok,schema_consistency_ok,schema_note
+manifest,569,569,True,True,,0,0,True,True,manifest_has_30_features=True
+risk_scores,569,569,True,True,,0,0,True,True,manifest_risk_id_aligned=True
+baseline_raw,17070,17070,True,True,,0,0,True,True,baseline_budget_is_zero=True
+shap_raw,51210,51210,True,True,,0,0,True,True,shap_budgets_match_config=True
+service_stats,3,3,True,True,,0,0,True,True,service_stats_source=calibration_file

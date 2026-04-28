@@ -1,0 +1,6 @@
+variable,stream,nearest_parametric_by_ks,ks_distance_nearest,adopted_model,reason_plain_english,top_ks_candidates
+service_time_s,baseline_b0,invgauss,0.1542039541206054,empirical,invgauss was the closest candidate but still did not fit; we sample from the measured service times.,invgauss (0.1542); lognorm (0.2419); gamma (0.2446)
+service_time_s,shap_b10,gamma,0.03840888520480118,empirical,gamma was the closest candidate but still did not fit; we sample from the measured service times.,gamma (0.0384); lognorm (0.0442); invgauss (0.0484)
+service_time_s,shap_b50,invgauss,0.05324016413634375,empirical,invgauss was the closest candidate but still did not fit; we sample from the measured service times.,invgauss (0.0532); gamma (0.1489); lognorm (0.1518)
+service_time_s,shap_b100,invgauss,0.027887925626422283,empirical,invgauss was the closest candidate but still did not fit; we sample from the measured service times.,invgauss (0.0279); lognorm (0.1118); gamma (0.1180)
+risk_score,risk_scores,beta,0.17801469997614133,empirical,"Beta did not fit the risk scores closely enough, so we sample from the measured scores instead.",beta (0.1780); truncnorm (0.3138); uniform (0.3445)
