@@ -11,8 +11,8 @@ HTML_OUT="CENG709_SP26_PRJ_G08_FinalProject.html"
 PDF_OUT="CENG709_SP26_PRJ_G08_FinalProject.pdf"
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
-# Always run relative to the script's own directory
-cd "$(dirname "$0")"
+# Always run from the project root (script lives in assets/)
+cd "$(dirname "$0")/.."
 
 # -------- Prerequisite checks --------
 echo "==> Checking prerequisites"

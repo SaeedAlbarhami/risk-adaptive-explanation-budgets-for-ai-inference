@@ -24,7 +24,7 @@ _PROJECT_FOLDER_NAMES = ["CENG709Project"]
 
 
 def _is_project_root(candidate: Path) -> bool:
-    return (candidate / "config.yaml").exists() and (candidate / "raeba_utils.py").exists()
+    return (candidate / "assets" / "config.yaml").exists() and (candidate / "raeba_utils.py").exists()
 
 
 def _resolve_local_base_dir() -> str:
@@ -65,12 +65,14 @@ def _resolve_colab_base_dir(colab_base_dir: str | None = None) -> str:
             continue
         for config_path in root.rglob("config.yaml"):
             candidate = config_path.parent
+            if candidate.name == "assets":
+                candidate = candidate.parent
             if _is_project_root(candidate):
                 return str(candidate)
     checked = "\n".join(str(c) for c in ordered[:12])
     raise FileNotFoundError(
         f"Project root not found in mounted Drive. Checked:\n{checked}\n"
-        "Ensure the folder contains config.yaml and raeba_utils.py."
+        "Ensure the folder contains assets/config.yaml and raeba_utils.py."
     )
 
 
@@ -355,7 +357,7 @@ def _validate_policy_budget_membership(
                 )
 
 
-def load_config(config_path: str = "config.yaml") -> dict[str, Any]:
+def load_config(config_path: str = "assets/config.yaml") -> dict[str, Any]:
     try:
         import yaml
     except ImportError as exc:
@@ -4479,7 +4481,7 @@ def plot_policy_tradeoffs(results_df: pd.DataFrame, cfg: dict[str, Any]) -> str:
 
 
 def notebook_data_collection_bootstrap(
-    config_path: str = "config.yaml",
+    config_path: str = "assets/config.yaml",
     data_mode: str = "collect",
 ) -> dict[str, Any]:
     cfg = load_config(config_path)
@@ -4675,7 +4677,7 @@ def build_shap_collection_summary(shap_df: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_dc1_collection_report(
-    config_path: str = "config.yaml",
+    config_path: str = "assets/config.yaml",
     data_mode: str = "collect",
     quiet: bool = True,
 ) -> dict[str, Any]:
@@ -6539,7 +6541,7 @@ class RAEBAWorkflow:
 
     def __init__(
         self,
-        config_path: str = "config.yaml",
+        config_path: str = "assets/config.yaml",
         data_mode: str = "collect",
     ) -> None:
         mode = str(data_mode).strip().lower()
@@ -6906,7 +6908,7 @@ def print_timing_summary(cfg: dict[str, Any], run_id: str | None = None) -> pd.D
     return summary
 
 
-def clean_generated_outputs(config_path: str = "config.yaml") -> list[str]:
+def clean_generated_outputs(config_path: str = "assets/config.yaml") -> list[str]:
     cfg = load_config(config_path)
     paths = cfg["paths"]
     removed: list[str] = []
@@ -6956,7 +6958,7 @@ def clean_generated_outputs(config_path: str = "config.yaml") -> list[str]:
 
 
 def run_complete_workflow(
-    config_path: str = "config.yaml",
+    config_path: str = "assets/config.yaml",
     include_pol: bool = False,
 ) -> dict[str, Any]:
     workflow_started_at = datetime.now(timezone.utc)
